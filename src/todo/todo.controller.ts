@@ -13,8 +13,8 @@ export class TodoController {
     }
 
     @Get()
-    findAll(@Query('limit') limit: string, @Query('offset') offset: string, @Query('search') search: string) {
-        return this.todosService.findAll(+limit, +offset, search);
+    findAll(@Query('limit') limit?: number, @Query('offset') offset?: number, @Query('search') search?: string) {
+        return this.todosService.findAll(limit, offset, search);
     }
 
     @Get(':id')

@@ -14,7 +14,7 @@ export class TodoService {
         return createdTodo.save();
     }
 
-    async findAll(limit=10, offset=0, search='string') {
+    async findAll(limit=10, offset=0, search='') {
         const filter = search ? { title: new RegExp(search, 'i') } : {};
 
         const [items, total] = await Promise.all([
@@ -25,7 +25,10 @@ export class TodoService {
         return {
             statusCode: 200,
             data:{items},
-            meta: {total, limit, offset, totalPages: Math.ceil(total / limit)},
+            meta: {total, 
+                limit, 
+                offset, 
+                totalPages: Math.ceil(total / limit)},
         };
     }
 
